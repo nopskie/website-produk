@@ -1,0 +1,404 @@
+/* Import Google Fonts (Poppins & Lora) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+/* Mengaktifkan scroll mulus saat link navigasi diklik */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Reset Dasar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Lora', serif; /* Font default untuk deskripsi */
+    background-color: #F9F5F0;  /* Warna krem / off-white */
+    color: #333;
+    line-height: 1.7;
+}
+
+.container {
+    width: 90%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Header (Judul Kafe) */
+header {
+    background: #6B4F4F; /* Cokelat tua */
+    color: #ffffff;
+    padding: 40px 0;
+    text-align: center;
+}
+
+header h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 3rem;
+    font-weight: 700;
+}
+
+header p {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* === GAYA UNTUK NAVIGASI STICKY === */
+.sticky-nav {
+    position: sticky; /* Ini adalah kuncinya! */
+    top: 0;          /* Menempel di paling atas */
+    background-color: #ffffff;
+    padding: 15px 0;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    z-index: 1000; /* Memastikan nav selalu di atas konten lain */
+}
+
+.sticky-nav .container {
+    display: flex;
+    justify-content: center;
+    gap: 30px; /* Jarak antar link */
+}
+
+.sticky-nav a {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    text-decoration: none;
+    color: #A0522D; /* Warna cokelat sienna (sama seperti judul section) */
+    font-size: 1.1rem;
+    transition: color 0.2s ease;
+}
+
+.sticky-nav a:hover {
+    color: #6B4F4F; /* Warna cokelat tua saat disentuh */
+}
+
+/* Kontainer Menu Utama */
+.menu-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+}
+
+/* Setiap Kategori Menu (Kopi, Non-Kopi, dll) */
+section {
+    margin-bottom: 40px;
+    /* Jarak agar judul tidak tertutup nav sticky saat di-scroll */
+    scroll-margin-top: 80px; 
+}
+
+section h2 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 2.2rem;
+    color: #A0522D; /* Sienna / Cokelat muda */
+    margin-bottom: 25px;
+    border-bottom: 3px solid #EAE0D5; /* Garis pemisah tipis */
+    padding-bottom: 10px;
+}
+
+/* Setiap Item Menu */
+.menu-item {
+    margin-bottom: 25px;
+}
+
+.item-head {
+    display: flex;
+    justify-content: space-between; /* Penting: Nama di kiri, Harga di kanan */
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.item-head h3 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    font-size: 1.3rem;
+    color: #444;
+}
+
+.item-head .price {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: #6B4F4F; /* Cokelat tua */
+}
+
+.description {
+    font-size: 0.95rem;
+    color: #666;
+    font-style: italic;
+}
+
+/* === GAYA UNTUK GAMBAR ITEM MENU === */
+.menu-item.with-image {
+    display: flex; /* Membuat gambar dan teks berdampingan */
+    align-items: center; /* Menjaga gambar dan teks tetap rapi */
+    gap: 20px; /* Jarak antara gambar dan teks */
+}
+
+.menu-item.with-image img {
+    width: 80px;  /* Ukuran gambar kecil */
+    height: 80px;
+    object-fit: cover; /* Memastikan gambar terpotong rapi (tidak gepeng) */
+    border-radius: 10px; /* Sudut membulat */
+    flex-shrink: 0; /* Mencegah gambar menyusut */
+}
+
+.menu-item.with-image .item-details {
+    flex-grow: 1; /* Memastikan detail teks mengambil sisa ruang */
+}
+
+/* === GAYA UNTUK GALERI FOTO === */
+#galeri h2 {
+    text-align: center; /* Judul galeri di tengah */
+    border-bottom: none; /* Hilangkan garis bawah (opsional) */
+    margin-bottom: 30px;
+}
+
+.gallery-container {
+    display: grid;
+    /* Membuat 3 kolom. '1fr' berarti 1 bagian yang sama */
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 15px; /* Jarak antar gambar */
+}
+
+.gallery-item img {
+    width: 100%; /* Gambar mengisi penuh kolomnya */
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-item img:hover {
+    transform: scale(1.05); /* Sedikit zoom saat disentuh */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); /* Bayangan saat disentuh */
+}
+
+/* === TAMBAHAN UNTUK IKON KONTAK === */
+.contact-item {
+    display: flex;
+    align-items: flex-start; /* Ganti dari 'center' ke 'flex-start' */
+    gap: 12px;
+    margin-bottom: 12px; /* Sesuaikan jarak antar item */
+}
+
+.contact-item i {
+    color: #A0522D;
+    font-size: 1.1rem;
+    width: 20px;
+    text-align: center;
+    padding-top: 5px; /* Beri sedikit padding agar ikon sejajar dengan teks */
+}
+/* === AKHIR DARI BLOK YANG DIGANTI === */
+
+/* Footer (GANTI SEMUA GAYA FOOTER LAMA DENGAN INI) */
+footer {
+    padding: 50px 0 30px 0;
+    background-color: #333;
+    color: #f0f0f0;
+    margin-top: 40px;
+    line-height: 1.6;
+}
+
+/* Wrapper baru untuk 3 kolom */
+.footer-content {
+    display: flex;
+    flex-wrap: wrap; /* Membungkus ke bawah di HP */
+    justify-content: space-between;
+    gap: 40px; /* Jarak antar kolom */
+    margin-bottom: 40px;
+}
+
+/* Gaya umum per kolom */
+.footer-column {
+    flex: 1; /* Semua kolom berbagi ruang */
+    min-width: 220px; /* Lebar minimum sebelum wrap */
+}
+
+/* Kolom Lokasi (buat sedikit lebih lebar karena ada peta) */
+#footer-lokasi {
+    flex-grow: 1.5; /* Beri prioritas ruang lebih */
+    min-width: 300px;
+}
+
+/* Gaya Judul Kolom (h3) */
+.footer-column h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.5rem;
+    color: #ffffff;
+    margin-bottom: 20px;
+    display: flex; /* Untuk ikon & teks */
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-column h3 i {
+    color: #A0522D; /* Warna aksen sienna */
+    font-size: 1.2rem;
+}
+
+/* Gaya Paragraf Umum di Footer */
+.footer-column p {
+    font-family: 'Lora', serif;
+    font-size: 1rem;
+    color: #ccc;
+    margin-bottom: 12px;
+}
+
+.footer-column p strong {
+    color: #f0f0f0;
+}
+
+/* === GAYA SPESIFIK KOLOM === */
+
+/* Lokasi (Tombol & Peta) */
+.map-link {
+    display: inline-block;
+    margin-top: 5px; /* Lebih dekat ke alamat */
+    margin-bottom: 20px; /* Jarak sebelum peta */
+    padding: 10px 15px;
+    background-color: #f0f0f0;
+    color: #333;
+    text-decoration: none;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    border-radius: 8px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+.map-link:hover {
+    background-color: #A0522D;
+    color: #ffffff;
+}
+.footer-map iframe {
+    width: 100%;
+    height: 250px; /* Tinggi peta disesuaikan */
+    border: 0;
+    border-radius: 10px;
+}
+
+/* Kontak (Ikon & Logo) */
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+.contact-item i {
+    color: #A0522D;
+    font-size: 1.1rem;
+    width: 20px;
+    text-align: center;
+}
+.halal-logo-container {
+    margin-top: 20px;
+}
+.halal-logo {
+    width: 60px; /* Ukuran logo */
+    height: 60px;
+    object-fit: contain;
+}
+
+/* Jam Layanan */
+.jam-waktu {
+    margin-left: 0; /* <-- Ubah baris ini dari 15px menjadi 0 */
+    font-size: 1.1rem;
+    color: #ffffff;
+    font-weight: 500;
+    font-family: 'Poppins', sans-serif;
+    margin-bottom: 15px;
+}
+
+/* Copyright */
+.footer-copyright {
+    padding-top: 20px;
+    border-top: 1px solid #555;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #aaa;
+}
+/* AKHIR DARI GAYA FOOTER BARU */
+
+
+/* === RESPONSIf UNTUK MOBILE === */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2.2rem;
+    }
+
+    /* Navigasi di HP */
+    .sticky-nav {
+        padding: 10px 0;
+    }
+    .sticky-nav .container {
+        /* Memungkinkan scroll ke samping jika link tidak muat */
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+    .sticky-nav a {
+        font-size: 1rem;
+        /* Mencegah link pindah baris */
+        white-space: nowrap; 
+    }
+    section {
+        scroll-margin-top: 70px; /* Sesuaikan jarak untuk HP */
+    }
+
+    /* Konten Menu di HP */
+    .menu-container {
+        margin: 20px;
+        padding: 20px;
+    }
+    section h2 {
+        font-size: 1.8rem;
+    }
+    .item-head h3 {
+        font-size: 1.15rem;
+    }
+    .item-head .price {
+        font-size: 1.1rem;
+    }
+
+    /* Item Menu bergambar di HP */
+    .menu-item.with-image {
+        flex-direction: column; /* Tumpuk gambar di atas teks */
+        align-items: flex-start; /* Ratakan ke kiri */
+    }
+    .menu-item.with-image img {
+        width: 100%; /* Gambar jadi lebar penuh */
+        height: 150px; /* Sedikit lebih tinggi */
+    }
+    
+    /* Galeri di HP */
+    .gallery-container {
+        grid-template-columns: 1fr; /* Hanya 1 kolom */
+    }
+    
+    /* Footer di HP */
+    .footer-contact {
+        text-align: left; /* Ratakan kiri di HP */
+    }
+}
+
+/* Jika Anda ingin 2 kolom di layar besar, tambahkan ini di luar @media */
+@media (min-width: 769px) {
+    .footer-contact {
+        text-align: left;
+        margin-bottom: 0;
+    }
+    .footer-copyright {
+        text-align: right;
+        border-top: none; /* Hilangkan garis di layar besar */
+        padding-top: 0;
+        margin-top: 10px; /* Sedikit penyesuaian */
+    }
+}
